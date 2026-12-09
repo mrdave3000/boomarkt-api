@@ -1,0 +1,26 @@
+# Local demo stack: `docker compose up --build`, then open http://localhost:6262/api/near/-78.4891,-0.2105
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "6262:6262"
+    environment:
+      PORT: 6262
+      MONGODB_URI: mongodb://mongo:27017/boomarkt
+      SEED_DEMO_DATA: "true"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

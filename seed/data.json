@@ -1,0 +1,153 @@
+{
+  "clients": [
+    {
+      "_id": "a00000000000000000000001", "brand": "Café Quito", "category": "food",
+      "firstName": "Ana", "lastName": "Paredes", "email": "hola@cafequito.example",
+      "website": "cafequito.example", "phone": "+593 2 555 0100",
+      "about": "Specialty coffee roasted in the Andes since 2009.",
+      "facebook": "cafequito", "twitter": "cafequito", "instagram": "cafequito",
+      "premium": true, "color": "#6F4E37"
+    },
+    {
+      "_id": "a00000000000000000000002", "brand": "Librería Mitad del Mundo", "category": "culture",
+      "firstName": "Jorge", "lastName": "Salazar", "email": "libros@mitaddelmundo.example",
+      "website": "mitaddelmundo.example", "phone": "+593 2 555 0200",
+      "about": "Independent bookshop with Latin American literature and a reading café.",
+      "instagram": "libreriamdm", "premium": true, "color": "#2E5E4E"
+    },
+    {
+      "_id": "a00000000000000000000003", "brand": "Cine Floresta", "category": "entretainment",
+      "firstName": "Lucía", "lastName": "Andrade", "email": "taquilla@cinefloresta.example",
+      "website": "cinefloresta.example", "phone": "+593 2 555 0300",
+      "about": "Neighbourhood art-house cinema showing independent and classic films.",
+      "facebook": "cinefloresta", "premium": true, "color": "#8E2C48"
+    },
+    {
+      "_id": "a00000000000000000000004", "brand": "Andes Outdoor", "category": "sports",
+      "firstName": "Mateo", "lastName": "Guerrero", "email": "info@andesoutdoor.example",
+      "website": "andesoutdoor.example", "phone": "+593 2 555 0400",
+      "about": "Climbing, trekking and mountaineering gear for the Ecuadorian Andes.",
+      "instagram": "andesoutdoor", "premium": true, "color": "#2F6690"
+    },
+    {
+      "_id": "a00000000000000000000005", "brand": "Mercado Verde", "category": "shopping",
+      "firstName": "Rosa", "lastName": "Chiriboga", "email": "hola@mercadoverde.example",
+      "website": "mercadoverde.example", "phone": "+593 2 555 0500",
+      "about": "Weekend artisan and organic produce market.",
+      "premium": false, "color": "#4F772D"
+    },
+    {
+      "_id": "a00000000000000000000006", "brand": "Clínica Sonrisa", "category": "health",
+      "firstName": "Diego", "lastName": "Vega", "email": "citas@clinicasonrisa.example",
+      "website": "clinicasonrisa.example", "phone": "+593 2 555 0600",
+      "about": "Family dental clinic.",
+      "premium": false, "color": "#3A86A8"
+    },
+    {
+      "_id": "a00000000000000000000007", "brand": "Hostal Guápulo", "category": "accommodations",
+      "firstName": "Elena", "lastName": "Mora", "email": "reservas@hostalguapulo.example",
+      "website": "hostalguapulo.example", "phone": "+593 2 555 0700",
+      "about": "Boutique hostel overlooking the Guápulo valley.",
+      "premium": true, "color": "#B5651D"
+    },
+    {
+      "_id": "a00000000000000000000008", "brand": "Bici Quito", "category": "transportation",
+      "firstName": "Pablo", "lastName": "Cevallos", "email": "rent@biciquito.example",
+      "website": "biciquito.example", "phone": "+593 2 555 0800",
+      "about": "Bike rental and guided city rides.",
+      "premium": false, "color": "#E07A1F"
+    },
+    {
+      "_id": "a00000000000000000000009", "brand": "Café Cuenca", "category": "food",
+      "firstName": "Sofía", "lastName": "Ortiz", "email": "hola@cafecuenca.example",
+      "website": "cafecuenca.example", "phone": "+593 7 555 0900",
+      "about": "Coffee house in Cuenca's historic centre.",
+      "premium": false, "color": "#7B5E3B"
+    }
+  ],
+  "establishments": [
+    {
+      "_id": "b00000000000000000000001", "owner": "a00000000000000000000001",
+      "name": "Café Quito — La Floresta", "adress": "Av. 12 de Octubre N24-562",
+      "latitude": -0.2105, "longitude": -78.4891, "tags": ["coffee", "breakfast", "wifi"]
+    },
+    {
+      "_id": "b00000000000000000000002", "owner": "a00000000000000000000001",
+      "name": "Café Quito — La Carolina", "adress": "Av. República de El Salvador N34-127",
+      "latitude": -0.1822, "longitude": -78.4846, "tags": ["coffee", "pastries"]
+    },
+    {
+      "_id": "b00000000000000000000003", "owner": "a00000000000000000000002",
+      "name": "Librería Mitad del Mundo", "adress": "Juan León Mera N23-45",
+      "latitude": -0.2068, "longitude": -78.4930, "tags": ["books", "literature", "cafe"]
+    },
+    {
+      "_id": "b00000000000000000000004", "owner": "a00000000000000000000003",
+      "name": "Cine Floresta", "adress": "Guipúzcoa E14-46",
+      "latitude": -0.2098, "longitude": -78.4862, "tags": ["cinema", "films", "independent"]
+    },
+    {
+      "_id": "b00000000000000000000005", "owner": "a00000000000000000000004",
+      "name": "Andes Outdoor", "adress": "Av. 6 de Diciembre N20-12",
+      "latitude": -0.2034, "longitude": -78.4901, "tags": ["climbing", "trekking", "gear"]
+    },
+    {
+      "_id": "b00000000000000000000006", "owner": "a00000000000000000000005",
+      "name": "Mercado Verde", "adress": "Parque El Ejido",
+      "latitude": -0.2142, "longitude": -78.4935, "tags": ["market", "organic", "artisan"]
+    },
+    {
+      "_id": "b00000000000000000000007", "owner": "a00000000000000000000006",
+      "name": "Clínica Sonrisa", "adress": "Av. Colón E8-28",
+      "latitude": -0.1987, "longitude": -78.4870, "tags": ["dentist", "health"]
+    },
+    {
+      "_id": "b00000000000000000000008", "owner": "a00000000000000000000007",
+      "name": "Hostal Guápulo", "adress": "Camino de Orellana 1520",
+      "latitude": -0.2010, "longitude": -78.4785, "tags": ["hostel", "views", "travel"]
+    },
+    {
+      "_id": "b00000000000000000000009", "owner": "a00000000000000000000008",
+      "name": "Bici Quito — La Mariscal", "adress": "Reina Victoria N21-20",
+      "latitude": -0.2120, "longitude": -78.4905, "tags": ["bikes", "rental", "tours"]
+    },
+    {
+      "_id": "b00000000000000000000010", "owner": "a00000000000000000000008",
+      "name": "Bici Quito — Parque La Carolina", "adress": "Av. de los Shyris N35-10",
+      "latitude": -0.1960, "longitude": -78.4920, "tags": ["bikes", "rental"]
+    },
+    {
+      "_id": "b00000000000000000000011", "owner": "a00000000000000000000009",
+      "name": "Café Cuenca", "adress": "Calle Larga 7-74, Cuenca",
+      "latitude": -2.9001, "longitude": -79.0059, "tags": ["coffee", "cuenca"]
+    }
+  ],
+  "products": [
+    { "_id": "c00000000000000000000001", "owner": "a00000000000000000000001", "name": "Cold Brew", "description": "18-hour steeped cold brew.", "price": 3.5, "tags": ["coffee", "cold"] },
+    { "_id": "c00000000000000000000002", "owner": "a00000000000000000000001", "name": "Espresso Doble", "description": "Double shot of our house Loja blend.", "price": 1.75, "tags": ["coffee", "espresso"] },
+    { "_id": "c00000000000000000000003", "owner": "a00000000000000000000002", "name": "Cien Años de Soledad", "description": "Gabriel García Márquez, paperback edition.", "price": 14.9, "tags": ["books", "novel"] },
+    { "_id": "c00000000000000000000004", "owner": "a00000000000000000000003", "name": "Popcorn Combo", "description": "Large popcorn and a drink.", "price": 4.5, "tags": ["snacks", "cinema"] },
+    { "_id": "c00000000000000000000005", "owner": "a00000000000000000000004", "name": "Trail Running Shoes", "description": "Grippy soles for volcanic terrain.", "price": 89.0, "tags": ["trekking", "shoes"] },
+    { "_id": "c00000000000000000000006", "owner": "a00000000000000000000004", "name": "Climbing Chalk Bag", "description": "Handmade chalk bag with belt.", "price": 18.0, "tags": ["climbing"] },
+    { "_id": "c00000000000000000000007", "owner": "a00000000000000000000005", "name": "Organic Cacao Bar", "description": "70% Arriba Nacional cacao.", "price": 3.25, "tags": ["chocolate", "organic"] },
+    { "_id": "c00000000000000000000008", "owner": "a00000000000000000000007", "name": "Private Room", "description": "One night, breakfast included.", "price": 28.0, "tags": ["room", "travel"] },
+    { "_id": "c00000000000000000000009", "owner": "a00000000000000000000008", "name": "Day Pass", "description": "Unlimited bike rental for 24 hours.", "price": 12.0, "tags": ["bikes", "rental"] },
+    { "_id": "c00000000000000000000010", "owner": "a00000000000000000000009", "name": "Café de Altura", "description": "Single-origin pour-over.", "price": 2.5, "tags": ["coffee"] }
+  ],
+  "cupons": [
+    { "_id": "d00000000000000000000001", "owner": "a00000000000000000000001", "name": "2x1 Cold Brew", "description": "Buy one, get one free every Tuesday.", "tags": ["coffee", "promo"] },
+    { "_id": "d00000000000000000000002", "owner": "a00000000000000000000002", "name": "15% off Poetry", "description": "15% off all poetry titles this month.", "tags": ["books", "promo"] },
+    { "_id": "d00000000000000000000003", "owner": "a00000000000000000000003", "name": "Student Night", "description": "Half-price tickets on Wednesdays with student ID.", "tags": ["cinema", "students"] },
+    { "_id": "d00000000000000000000004", "owner": "a00000000000000000000004", "name": "Free Gear Check", "description": "Free crampon and harness inspection.", "tags": ["climbing", "safety"] },
+    { "_id": "d00000000000000000000005", "owner": "a00000000000000000000006", "name": "Free Dental Cleaning", "description": "First cleaning free for new patients.", "tags": ["dentist", "health"] },
+    { "_id": "d00000000000000000000006", "owner": "a00000000000000000000008", "name": "Weekend Ride 20% off", "description": "20% off guided rides on Saturdays.", "tags": ["bikes", "tours"] }
+  ],
+  "events": [
+    { "_id": "e00000000000000000000001", "owner": "a00000000000000000000001", "location": "b00000000000000000000001", "name": "Latte Art Night", "description": "Live latte art competition with local baristas.", "price": 5.0, "date": "2027-01-15T23:00:00Z", "startTime": "2027-01-15T23:00:00Z", "endTime": "2027-01-16T02:00:00Z", "tags": ["coffee", "competition"] },
+    { "_id": "e00000000000000000000002", "owner": "a00000000000000000000002", "location": "b00000000000000000000003", "name": "Poetry Reading", "description": "Open-mic poetry in Spanish and Kichwa.", "price": 0, "date": "2027-01-20T00:00:00Z", "startTime": "2027-01-20T00:00:00Z", "endTime": "2027-01-20T02:00:00Z", "tags": ["poetry", "literature"] },
+    { "_id": "e00000000000000000000003", "owner": "a00000000000000000000003", "location": "b00000000000000000000004", "name": "Andean Film Festival", "description": "A weekend of films from Ecuador, Peru and Bolivia.", "price": 8.0, "date": "2027-02-05T22:00:00Z", "startTime": "2027-02-05T22:00:00Z", "endTime": "2027-02-08T03:00:00Z", "tags": ["films", "festival"] },
+    { "_id": "e00000000000000000000004", "owner": "a00000000000000000000004", "location": "b00000000000000000000005", "name": "Cotopaxi Prep Clinic", "description": "Acclimatisation and rope skills before your summit attempt.", "price": 25.0, "date": "2027-01-30T14:00:00Z", "startTime": "2027-01-30T14:00:00Z", "endTime": "2027-01-30T18:00:00Z", "tags": ["climbing", "mountaineering"] },
+    { "_id": "e00000000000000000000005", "owner": "a00000000000000000000005", "location": "b00000000000000000000006", "name": "Artisan Market Sunday", "description": "Crafts, cacao and live music in the park.", "price": 0, "date": "2027-01-17T15:00:00Z", "startTime": "2027-01-17T15:00:00Z", "endTime": "2027-01-17T21:00:00Z", "tags": ["market", "music"] },
+    { "_id": "e00000000000000000000006", "owner": "a00000000000000000000008", "location": "b00000000000000000000009", "name": "Ciclopaseo Group Ride", "description": "Join the Sunday car-free ride across the city.", "price": 0, "date": "2027-01-24T13:00:00Z", "startTime": "2027-01-24T13:00:00Z", "endTime": "2027-01-24T17:00:00Z", "tags": ["bikes", "community"] }
+  ]
+}
