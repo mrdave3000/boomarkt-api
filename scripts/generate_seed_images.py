@@ -8,7 +8,9 @@ event, plus <clientId>-cover.jpg and <clientId>-avatar.jpg for every brand.
 import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+import random
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "uploads" / "seed"
@@ -49,30 +51,18 @@ def gradient(size, color):
     return img
 
 
-def wrap(draw, text, font, width):
-    lines, line = [], ""
-    for word in text.split():
-        candidate = f"{line} {word}".strip()
-        if draw.textlength(candidate, font=font) <= width:
-            line = candidate
-        else:
-            lines.append(line)
-            line = word
-    lines.append(line)
-    return lines
-
-
-def card(path, color, title, subtitle, size=SIZE):
-    img = gradient(size, color)
-    draw = ImageDraw.Draw(img)
-    title_font = font(size[0] // 13)
-    sub_font = font(size[0] // 26)
-    margin = size[0] // 14
-    y = size[1] - margin - size[0] // 26
-    draw.text((margin, y), subtitle.upper(), font=sub_font, fill=(255, 255, 255, 200))
-    for line in reversed(wrap(draw, title, title_font, size[0] - 2 * margin)):
-        y -= int(size[0] / 13 * 1.2)
-        draw.text((margin, y), line, font=title_font, fill="white")
+def card(path, color, seed, size=SIZE):
+    """Abstract photo-like backdrop. The app draws titles over covers itself, so no text."""
+    rng = random.Random(seed)
+    img = gradient(size, color).convert("RGBA")
+    overlay = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    for _ in range(14):
+        r = rng.randint(size[0] // 10, size[0] // 2)
+        x, y = rng.randint(-r, size[0]), rng.randint(-r, size[1])
+        tint = shade(color, rng.uniform(0.5, 2.2))
+        draw.ellipse([x, y, x + 2 * r, y + 2 * r], fill=(*tint, rng.randint(70, 150)))
+    img = Image.alpha_composite(img, overlay.filter(ImageFilter.GaussianBlur(8))).convert("RGB")
     img.save(path, "JPEG", quality=72, optimize=True)
 
 
@@ -94,14 +84,11 @@ def main():
     color = lambda owner: hex_to_rgb(clients[owner]["color"])
 
     for c in data["clients"]:
-        card(OUT / f"{c['_id']}-cover.jpg", hex_to_rgb(c["color"]), c["brand"], c["category"])
+        card(OUT / f"{c['_id']}-cover.jpg", hex_to_rgb(c["color"]), c["_id"])
         avatar(OUT / f"{c['_id']}-avatar.jpg", hex_to_rgb(c["color"]), c["brand"])
-    for kind, label in (("establishments", None), ("products", "product"),
-                        ("cupons", "coupon"), ("events", "event")):
+    for kind in ("establishments", "products", "cupons", "events"):
         for item in data[kind]:
-            owner = clients[item["owner"]]
-            card(OUT / f"{item['_id']}.jpg", color(item["owner"]), item["name"],
-                 label or owner["category"])
+            card(OUT / f"{item['_id']}.jpg", color(item["owner"]), item["_id"])
     print(f"Wrote {len(list(OUT.glob('*.jpg')))} images to {OUT.relative_to(ROOT)}")
 
 
