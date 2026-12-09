@@ -12,8 +12,8 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed": "node seed/seed.js",
-    "test": "node --test --test-concurrency=1 test/",
-    "test:coverage": "node --test --test-concurrency=1 --experimental-test-coverage test/",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test:coverage": "node --test --test-concurrency=1 --experimental-test-coverage test/*.test.js",
     "lint": "eslint ."
   },
   "dependencies": {
